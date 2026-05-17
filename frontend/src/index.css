@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0A0A0F;
+    color: #E4E4F0;
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #111118;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2A2A3E;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #7C3AED;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-violet-600 hover:bg-violet-500 text-white font-semibold px-5 py-2.5 rounded-xl transition-all duration-200 font-display text-sm tracking-wide;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent hover:bg-forge-subtle text-forge-muted hover:text-forge-text border border-forge-border rounded-xl px-4 py-2 transition-all duration-200 text-sm;
+  }
+
+  .card {
+    @apply bg-forge-card border border-forge-border rounded-2xl;
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.3);
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+  }
+
+  .timeline-track {
+    @apply relative h-16 bg-forge-surface rounded-lg overflow-hidden border border-forge-border;
+  }
+
+  .range-input {
+    @apply w-full appearance-none bg-forge-border rounded-full h-1.5 outline-none cursor-pointer;
+  }
+  .range-input::-webkit-slider-thumb {
+    @apply appearance-none w-4 h-4 rounded-full bg-violet-500 cursor-pointer border-2 border-forge-bg;
+    box-shadow: 0 0 8px rgba(124, 58, 237, 0.6);
+  }
+}
+
+/* Video timeline drag handles */
+.trim-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  background: #7C3AED;
+  cursor: ew-resize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  border-radius: 3px;
+}
+.trim-handle::after {
+  content: '';
+  width: 2px;
+  height: 20px;
+  background: white;
+  border-radius: 1px;
+  opacity: 0.8;
+}
+
+/* Waveform placeholder animation */
+@keyframes waveAnim {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1); }
+}
+
+.wave-bar {
+  display: inline-block;
+  width: 3px;
+  background: #7C3AED;
+  border-radius: 2px;
+  animation: waveAnim 1.2s ease-in-out infinite;
+}
+
+/* Score badge gradient */
+.score-high { background: linear-gradient(135deg, #10B981, #06B6D4); }
+.score-mid  { background: linear-gradient(135deg, #F59E0B, #EF4444); }
+.score-low  { background: linear-gradient(135deg, #6B6B8A, #4B4B6A); }
